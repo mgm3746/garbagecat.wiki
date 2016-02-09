@@ -30,8 +30,14 @@ PATH=$M2_HOME/bin:$PATH
 export PATH M2_HOME
 ```
 
-Build it:
+Download:
 ```
+git clone https://github.com/mgm3746/garbagecat.git
+```
+
+Build:
+```
+cd garbagecat
 mvn assembly:assembly
 mvn javadoc:javadoc
 ```
