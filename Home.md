@@ -172,8 +172,6 @@ Total Pause: 37765732 ms
 First Timestamp: 6065 ms
 Last Timestamp: 2500548254 ms
 ========================================
-0 UNIDENTIFIED LOG LINE(S):
-========================================
 ...
 ```
   1. Throughput 95% and above is considered good, so 98% throughput is very good. However, overall throughput will sometimes mask localized throughput issues, especially in this case when the GC logging covers almost 29 days.
