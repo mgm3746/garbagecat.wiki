@@ -1,4 +1,4 @@
-# Garbage Cat #
+# garbagecate #
 
 ### Supports ###
 
@@ -51,7 +51,7 @@ mvn -U -fn clean install
 ## Usage ##
 
 ```
-java -jar garbagecat-1.0.0.jar --help
+java -jar garbagecat-2.0.0.jar --help
 usage: garbagecat [OPTION]... [FILE]
  -h,--help                  help
  -o,--options <arg>         JVM options used during JVM run 
@@ -69,39 +69,43 @@ Notes:
   1. The startdatetime option sets the JVM startup datetime so GC logging timestamps (the number of seconds since JVM startup) can be converted to a standard datetime when reporting bottlenecks. This allows GC bottlenecks and application logging to be correlated.
   1. If threshold is not defined, it defaults to 90.
   1. Throughput = (Time spent not doing GC) / (Total Time). Throughput of 100 means no time spent doing GC (good). Throughput of 0 means all time spent doing GC (bad).
-  1. A report called report.txt is created in the directory where the Garbage Cat tool is run.
+  1. A report called report.txt is created in the directory where the _garbagecat_ tool is run.
 
 ## Report ##
 
 ```
 ========================================
-Throughput less than 90% for PARALLEL_SCAVENGE
+Throughput less than 25%
 ========================================
-18020.492: [GC [PSYoungGen: 161888K->1376K(166016K)] 949359K->789159K(1214592K), 0.0294550 secs]
-18020.680: [GC [PSYoungGen: 3431K->288K(159936K)] 791214K->788615K(1208512K), 0.0206630 secs]
+1735.401: [GC pause (G1 Evacuation Pause) (young), 0.0621580 secs] 14029M->13926M(30720M) [Times: user=0.27 sys=0.00, real=0.06 secs] 
+1735.537: [GC remark, 0.2534012 secs] [Times: user=0.34 sys=0.02, real=0.26 secs] 
+1735.792: [GC cleanup 13G->13G(30G), 0.0668881 secs] [Times: user=0.38 sys=0.00, real=0.06 secs] 
 ...
-36039.921: [GC [PSYoungGen: 165776K->8752K(166784K)] 1024637K->867893K(1215360K), 0.0340270 secs]
-36040.106: [GC [PSYoungGen: 39649K->1024K(167744K)] 898790K->861694K(1216320K), 0.0269690 secs]
-...
-191119.769: [GC [PSYoungGen: 195760K->6208K(197888K)] 1157602K->968330K(1246464K), 0.0333630 secs]
-191119.803: [GC [PSYoungGen: 6615K->96K(201984K)] 968738K->968480K(1250560K), 0.0289500 secs]
+2677.971: [GC pause (G1 Evacuation Pause) (young), 0.0622566 secs] 13926M->13824M(30720M) [Times: user=0.28 sys=0.00, real=0.06 secs] 
+2678.042: [GC remark, 0.3963506 secs] [Times: user=0.45 sys=0.00, real=0.39 secs] 
+2678.441: [GC cleanup 13G->13G(30G), 0.0828542 secs] [Times: user=0.47 sys=0.00, real=0.08 secs] 
 ========================================
 SUMMARY:
 ========================================
-JVM options: -Xms1024m -Xmx2048m
-# GC Events: 46044
-GC Event Types: PARALLEL_SCAVENGE, PARALLEL_SERIAL_OLD
-Max Heap Space: 1566912K
-Max Heap Occupancy: 1562164K
-Max Perm Space: 77864K
-Max Perm Occupancy: 46645K
-Throughput: 99%
-Max Pause: 4098 ms
-Total Pause: 1703657 ms
-First Timestamp: 4616 ms
-Last Timestamp: 232465068 ms
+# GC Events: 10965
+Event Types: APPLICATION_STOPPED_TIME, G1_YOUNG_PAUSE, G1_FULL_GC, G1_YOUNG_INITIAL_MARK, G1_CONCURRENT, G1_REMARK, G1_CLEANUP, G1_MIXED_PAUSE
+Max Heap Space: 31457280K
+Max Heap Occupancy: 14365696K
+GC Throughput: 91%
+GC Max Pause: 5539 ms
+GC Total Pause: 543988 ms
+# Stopped Time Events: 21094
+Stopped Time Throughput: 79%
+Stopped Time Max Pause: 20829 ms
+Stopped Time Total: 1243683 ms
+GC/Stopped Ratio: 44%
+First Timestamp: 6556 ms
+Last Timestamp: 6039764 ms
 ========================================
-0 UNIDENTIFIED LOG LINE(S):
+ANALYSIS:
+========================================
+*Add -XX:+DisableExplicitGC or -XX:+ExplicitGCInvokesConcurrent if not making remote method calls and not exporting remote objects (e.g. EJBs).
+*A significant amount of stopped time (>20%) is not GC related. Check for inverted parallelism and other GC operations that require a safepoint: Deoptimization, PrintThreads, PrintJNI, FindDeadlock, ThreadDump, EnableBiasLocking, RevokeBias, HeapDumper, GetAllStackTrace.
 ========================================
 ```
 
@@ -116,16 +120,16 @@ Notes:
   1. You can get a good idea where hot spots are by running the report multiple times with varying throughput threshold levels.
   1. There is a limit of 1000 unidentified log lines that will be reported.
   1. If there are any unidentifed logging lines, run the report again with the -p preprocessing option enabled. Preprocessing removes extraneous information (e.g. application logging when there is not a dedicated log file) and makes any format adjustments needed for parsing (e.g. combining logging that the JVM sometimes splits across two lines).
-  1. Once prepocessing is done once, do not use the -p preprocessing option again, but instead specify the preprocessed file as input (e.g. java -jar /path/to/garbagecat-1.0.0.jar gc.log.pp).
+  1. Once prepocessing is done once, do not use the -p preprocessing option again, but instead specify the preprocessed file as input (e.g. java -jar /path/to/garbagecat-2.0.0.jar gc.log.pp).
   1. Please report unidentified log lines by opening an issue and zipping up and attaching the garbage collection logging.
 
 ## Example ##
 
   1. Run without any options:
 ```
-java -jar garbagecat-1.0.0.jar gc.log
+java -jar garbagecat-2.0.0.jar gc.log
 ```
-  1. The bottom of the report shows Garbage Cat found 1000 (the maximum) unidentified lines:
+  1. The bottom of the report shows _garbagecat_ found 1000 (the maximum) unidentified lines:
 ```
 ...
 ========================================
@@ -151,7 +155,7 @@ java -jar garbagecat-1.0.0.jar gc.log
 ```
   1. Run with the preproccess flag:
 ```
-java -jar garbagecat-1.0.0.jar -p gc.log
+java -jar garbagecat-2.0.0.jar -p gc.log
 ```
   1. There are no unidentified log lines after preprocessing:
 ```
@@ -184,7 +188,7 @@ The steps above really are all that is needed to determine the issue; however, f
   1. The max perm size appears to be much larger than needed. Since this is 32-bit, address space can be an issue. It looks like 128MB would be plenty big enough.
   1. To get an idea where the biggest GC bottlenecks are, run again, this time specifying a throughput threshold of 10% (90+% of time spent in GC). You don't need to preprocess again, so pass in the preprocessed file:
 ```
-java -jar garbagecat-1.0.0.jar -t 10 gc.log.pp
+java -jar garbagecat-2.0.0.jar -t 10 gc.log.pp
 ```
   1. The new report shows many stretches where almost all time is spent doing garbage collection. For example, this 70 second interval:
 ```
@@ -205,7 +209,7 @@ java -jar garbagecat-1.0.0.jar -t 10 gc.log.pp
 ```
   1. Run again with the following options:
 ```
-java -jar garbagecat-1.0.0.jar -t 10 -s "2009-09-15 10:50:43,343" gc.log.pp
+java -jar garbagecat-2.0.0.jar -t 10 -s "2009-09-15 10:50:43,343" gc.log.pp
 ```
   1. The report now displays the bottleneck lines with a date/time that can be used to cross reference application and/or web access logging:
 ```
