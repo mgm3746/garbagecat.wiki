@@ -1,13 +1,11 @@
-# garbagecate #
+# garbagecat #
 
 ### Supports ###
 
   * OpenJDK
   * Sun JDK 1.5 and higher
   * Best utilized with the following GC logging options:
-```
-  -XX:+PrintGC -Xloggc:gc.log -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCApplicationStoppedTime
-```
+>-XX:+PrintGC -Xloggc:gc.log -XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCApplicationStoppedTime
 
 ## Building ##
 
@@ -69,7 +67,7 @@ Notes:
   1. The startdatetime option sets the JVM startup datetime so GC logging timestamps (the number of seconds since JVM startup) can be converted to a standard datetime when reporting bottlenecks. This allows GC bottlenecks and application logging to be correlated.
   1. If threshold is not defined, it defaults to 90.
   1. Throughput = (Time spent not doing GC) / (Total Time). Throughput of 100 means no time spent doing GC (good). Throughput of 0 means all time spent doing GC (bad).
-  1. A report called report.txt is created in the directory where the _garbagecat_ tool is run.
+  1. A report called report.txt is created in the directory where the **garbagecat** tool is run.
 
 ## Report ##
 
@@ -129,7 +127,7 @@ Notes:
 ```
 java -jar garbagecat-2.0.0.jar gc.log
 ```
-  1. The bottom of the report shows _garbagecat_ found 1000 (the maximum) unidentified lines:
+  1. The bottom of the report shows **garbagecat** found 1000 (the maximum) unidentified lines:
 ```
 ...
 ========================================
