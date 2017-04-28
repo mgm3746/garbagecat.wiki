@@ -16,6 +16,7 @@ For example, you could use the following in _vim_  to remove ClassHistogram logg
 :g/^\d\d\d\d:.*$/d
 :g/^\d\d\d\d\d:.*$/d
 :g/^ num.*/d
+:g/^Total.*/d
 ~~~
 
 And the following to remove Tenuring Distribution logging:
