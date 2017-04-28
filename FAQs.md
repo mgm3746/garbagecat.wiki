@@ -4,9 +4,9 @@ This option used to only include garbage collection time, was not accurate, and 
 
 # Why does it take garbagecat a long time to run with large files? #
 
-garbagecat is designed to parse gc logging using standard options with file rotation. There should not be a use case for parsing gc logging that is on the order of hundreds of MBs or larger in size. Consider moving to standard logging options that will remove logging events that do not contribute to analysis. For example, and logging event that implements [ThrowAwayEvent](https://github.com/mgm3746/garbagecat/blob/master/src/main/java/org/eclipselabs/garbagecat/domain/ThrowAwayEvent.java) is not used by garbagecat. 
+garbagecat is designed to parse gc logging using standard options with file rotation. There should not be a use case for parsing gc logging that is on the order of hundreds of MBs or larger in size. Consider moving to standard logging options that will remove logging events that do not contribute to analysis. For example, any logging event that implements [ThrowAwayEvent](https://github.com/mgm3746/garbagecat/blob/master/src/main/java/org/eclipselabs/garbagecat/domain/ThrowAwayEvent.java) is not used by garbagecat. 
 
-If you have verbose logging that you would like to parse quickly, you could manually remove the logging that is thrown away. 
+If you have verbose logging that you would like to parse quickly, you could manually remove the extraneous logging that is thrown away by garbagecat. 
 
 For example, you could use the following in _vim_  to remove ClassHistogram logging:
 ~~~
