@@ -8,7 +8,7 @@ garbagecat is designed to parse gc logging using standard recommended production
 
 If you find you are analyzing huge gc log files (>25 mb), consider if log file rotation needs to be implemented, or the logging includes extraneous information.
 
-Gc logging should be rotated/archived to protect disk space, the same as any other logging. It is not necessary to analyze huge periods of time to identify a gc issue. It can needlessly complicate analysis.
+gc logging should be rotated/archived to protect disk space, the same as any other logging. It is not necessary to analyze huge periods of time to identify a gc issue, and it can needlessly complicate analysis.
 
 If you have a huge log file covering a long period of time, you can split the file to speed up analysis. For example, to split a file into ~25 mb sizes:
 
@@ -19,12 +19,12 @@ split -d -C 25000000 gc.log gc.log.
 Then parse only the relevant data:
 
 ~~~
-java -jar garbagecat.jar -t 50 gc.log.12
+java -jar garbagecat.jar gc.log.12
 ~~~
 
-If the gc logging is verbose due to extraneous information, consider moving to standard logging options that do not include heavyweight logging events not suitable for production and/or do not contribute to gc analysis. Any logging event that implements [ThrowAwayEvent](https://github.com/mgm3746/garbagecat/blob/master/src/main/java/org/eclipselabs/garbagecat/domain/ThrowAwayEvent.java) is not used by garbagecat.
+If the gc log file is huge due to extraneous information, consider moving to standard logging options that do not include heavyweight logging events not suitable for production and/or do not contribute to gc analysis. Any logging event that implements [ThrowAwayEvent](https://github.com/mgm3746/garbagecat/blob/master/src/main/java/org/eclipselabs/garbagecat/domain/ThrowAwayEvent.java) is not used by garbagecat.
 
-For example, you could use the following in _vim_  to remove ClassHistogram logging:
+For example, the following in _vim_  will remove ClassHistogram logging:
 ~~~
 :g/^   \d:.*$/d
 :g/^  \d\d:.*$/d
@@ -35,7 +35,7 @@ For example, you could use the following in _vim_  to remove ClassHistogram logg
 :g/^Total.*/d
 ~~~
 
-The following will remove Tenuring Distribution logging:
+The following in _vim_ will remove Tenuring Distribution logging:
 
 ~~~
 :g/^-.*$/d
