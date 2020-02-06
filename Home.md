@@ -27,7 +27,7 @@ Note: The Fedora and RHEL installs are release dependent. To ensure you have the
 # dnf install garbagecat
 ```
 
-### RHEL 7
+### RHEL 7 Method #1
 
 ```
 # yum install yum-plugin-copr --enablerepo=rhel-7-server-optional-rpms
@@ -35,7 +35,7 @@ Note: The Fedora and RHEL installs are release dependent. To ensure you have the
 # yum install garbagecat
 ```
 
-### RHEL 7 Alternative
+### RHEL 7 Method #2
 
 Put the YUM repo file into your /etc/yum/repos.d/. Here's the repo file for [RHEL 7](https://copr.fedorainfracloud.org/coprs/bostrt/garbagecat/repo/epel-7/bostrt-garbagecat-epel-7.repo).
 
@@ -282,4 +282,5 @@ info
 ----------------------------------------
 *When UseCompressedOops and UseCompressedClassesPointers (JDK 1.8 u40+) are enabled (default) the Metaspace reported in the GC logging is the sum of two native memory spaces: (1) class metadata. (2) compressed class pointers. It is recommended to explicitly set the compressed class pointers space. For example: -XX:CompressedClassSpaceSize=1G.
 *GC log file rotation is not enabled. Consider enabling rotation (-XX:+UseGCLogFileRotation -XX:GCLogFileSize=N -XX:NumberOfGCLogFiles=N) to protect disk space.
-========================================```
+========================================
+```
