@@ -15,29 +15,29 @@ JDK5 - JDK8:
 
 JDK9+:
 
-1) -Xlog:gc*:file=gc.log:**uptime**:filecount=<filecount>,filesize=<filesize>
+1) uptime:
 
 ```
 -Xlog:gc*:file=gc.log:uptime:filecount=4,filesize=50M
 
->**[0.052s]** GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+[0.052s] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
 ```
 
-2) -Xlog:gc*:file=gc.log:**uptimemillis**:filecount=<filecount>,filesize=<filesize>
+2) uptimemillis
 
-For Example:
+```
+-Xlog:gc*:file=gc.log:uptimemillis:filecount=4,filesize=50M
 
->-Xlog:gc*:file=gc.log:uptimemillis:filecount=4,filesize=50M
+[052ms] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+```
 
->**[052ms]** GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+3) time:
 
-3) -Xlog:gc*:file=gc.log:**time**:filecount=<filecount>,filesize=<filesize>
+```
+-Xlog:gc*:file=gc.log:time:filecount=4,filesize=50M
 
-For Example:
-
->-Xlog:gc*:file=gc.log:**time**:filecount=4,filesize=50M
-
->**[2020-02-14T15:21:55.207-0500]** GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+[2020-02-14T15:21:55.207-0500]** GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+```
 
 ## Installation ##
 
