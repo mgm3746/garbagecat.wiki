@@ -17,11 +17,11 @@ JDK9+:
 
 1) -Xlog:gc*:file=gc.log:**uptime**:filecount=<filecount>,filesize=<filesize>
 
-For Example:
-
->-Xlog:gc*:file=gc.log:uptime:filecount=4,filesize=50M
+```
+-Xlog:gc*:file=gc.log:uptime:filecount=4,filesize=50M
 
 >**[0.052s]** GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+```
 
 2) -Xlog:gc*:file=gc.log:**uptimemillis**:filecount=<filecount>,filesize=<filesize>
 
