@@ -15,7 +15,7 @@ JDK5 - JDK8:
 
 JDK9+:
 
-1) uptime:
+1) uptime
 
 ```
 -Xlog:gc*:file=gc.log:uptime:filecount=4,filesize=50M
@@ -31,7 +31,7 @@ JDK9+:
 [052ms] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
 ```
 
-3) time:
+3) time
 
 ```
 -Xlog:gc*:file=gc.log:time:filecount=4,filesize=50M
