@@ -39,6 +39,33 @@ JDK9+:
 [2020-02-14T15:21:55.207-0500] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
 ```
 
+4) time,uptime
+
+```
+-Xlog:gc*:file=gc.log:time,uptime:filecount=4,filesize=50M
+
+[2020-02-14T15:21:55.207-0500][0.052s] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+```
+5) time,uptimemillis
+
+```
+-Xlog:gc*:file=gc.log:time,uptimemillis:filecount=4,filesize=50M
+
+[2020-02-14T15:21:55.207-0500][052ms] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+```
+
+5) Default (uptime,level,tags)
+
+```
+-Xlog:gc*:file=gc.log
+or
+-Xlog:gc*:file=gc.log::filecount=4,filesize=50M 
+or
+-Xlog:gc*:file=gc.log:uptime,level,tags:filecount=4,filesize=50M
+
+[052ms][info][gc,start ] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+```
+
 ## Installation ##
 
 Note: The Fedora and RHEL installs are release dependent. To ensure you have the latest code, [build garbagecat](https://github.com/mgm3746/garbagecat#building).
