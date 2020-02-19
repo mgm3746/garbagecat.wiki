@@ -7,7 +7,7 @@ A command line tool that parses Java garbage collection logging and does analysi
   * OpenJDK
   * Sun/Oracle JDK 1.5 and higher
 
-## Recommended GC Logging Options ##
+### Recommended GC Logging Options ###
 
 JDK5 - JDK8:
 
