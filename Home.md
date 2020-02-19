@@ -36,7 +36,7 @@ JDK9+:
 ```
 -Xlog:gc*:file=gc.log:time:filecount=4,filesize=50M
 
-[2020-02-14T15:21:55.207-0500]** GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+[2020-02-14T15:21:55.207-0500] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
 ```
 
 ## Installation ##
