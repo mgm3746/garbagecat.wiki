@@ -42,5 +42,40 @@ The following in _vim_ will remove Tenuring Distribution logging:
 :g/^Desired.*$/d
 ~~~
 
-Best though is to implement logging options and file rotation so none of this is necessary, as there is always some risk that manually editing files could introduce issues.
+It is best to implement logging options and file rotation so none of this is necessary, as there is always some risk that manually editing files could introduce issues.
 
+# Why causes `Invalid file: '/home/garbagecat/files/gc.log'` when running as a container? #
+
+When you run as a container, it completes without issue:
+
+~~~
+$ docker run --pull=always -v "$PWD":/home/garbagecat/files:z ghcr.io/mgm3746/garbagecat:main -t 20 -p -c /home/garbagecat/files/gc.log > gc.log.cat
+~~~
+
+However, there is the following in the output:
+
+~~~
+$ cat gc.log.cat
+Invalid file: '/home/garbagecat/files/gc.log'
+usage: garbagecat [OPTION]... [FILE]
+ -c,--console               print report to stdout instead of file
+ -h,--help                  help
+ -j,--jvmoptions <arg>      JVM options used during JVM run
+ -l,--latest                latest version
+ -o,--output <arg>          output file name (default report.txt)
+ -p,--preprocess            do preprocessing
+ -r,--reorder               reorder logging by timestamp
+ -s,--startdatetime <arg>   JVM start datetime (yyyy-MM-dd HH:mm:ss.SSS)
+                            to convert uptime to datestamp
+ -t,--threshold <arg>       threshold (0-100) for throughput bottleneck
+                            reporting
+ -v,--version               version
+~~~
+
+This is caused by a permission issue preventing the container from reading the `gc.log` file. 
+
+Execute the following in the directory where `gc.log` exists:
+
+~~~
+$ chmod a+rwx *
+~~~
