@@ -44,7 +44,7 @@ The following in _vim_ will remove Tenuring Distribution logging:
 
 It is best to implement logging options and file rotation so none of this is necessary, as there is always some risk that manually editing files could introduce issues.
 
-# Why causes `Invalid file: '/home/garbagecat/files/gc.log'` when running as a container? #
+# What causes `Invalid file: '/home/garbagecat/files/gc.log'` when running as a container? #
 
 When you run as a container, it completes without issue:
 
