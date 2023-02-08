@@ -72,10 +72,14 @@ usage: garbagecat [OPTION]... [FILE]
  -v,--version               version
 ~~~
 
-This is caused by a permission issue preventing the container from reading the `gc.log` file. 
+This can be caused by a file format or permission issue preventing the container from reading the `gc.log` file. 
 
 Execute the following in the directory where `gc.log` exists:
 
 ~~~
+$  cp gc.log gc.log.bak
+$  mv gc.log gc.log.old
+$  mv gc.log.bak gc.log
+
 $ chmod a+rwx *
 ~~~
